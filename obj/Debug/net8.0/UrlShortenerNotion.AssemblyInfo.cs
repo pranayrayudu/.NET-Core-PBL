@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UrlShortenerNotion")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a4b09d6419b3de78d6a2d4fad7c2f18a191f1865")]
 [assembly: System.Reflection.AssemblyProductAttribute("UrlShortenerNotion")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UrlShortenerNotion")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

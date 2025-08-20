@@ -12,11 +12,11 @@ namespace UrlShortenerNotion.Controllers
         public RedirectController(IUrlService service) => _service = service;
 
         [HttpGet("{shortId}")]
-        public IActionResult Go(string shortId)
+        public async Task<IActionResult> Go(string shortId)
         {
-            var map = _service.Resolve(shortId);
+            var map = await _service.ResolveAsync(shortId);
             if (map is null) return NotFound();
-            map.Clicks++; // tiny metric for demo
+            //map.Clicks++; // tiny metric for demo
             return Ok(map);
         }
     }

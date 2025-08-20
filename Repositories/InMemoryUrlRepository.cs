@@ -8,34 +8,52 @@ namespace UrlShortenerNotion.Repositories
         private int _nextId = 1;
         private readonly object _gate = new();
 
-        public UrlMap? GetByShortId(string shortId)
+        public Task<UrlMap?> GetByShortIdAsync(string shortId)
         {
-            lock (_gate) return _store.FirstOrDefault(x => x.ShortId == shortId);
+            lock (_gate)
+            {
+                var result = _store.FirstOrDefault(x => x.ShortId == shortId);
+                return Task.FromResult(result);
+            }
         }
 
-        public UrlMap Add(UrlMap urlMap)
+        public Task<UrlMap> AddAsync(UrlMap urlMap)
         {
             lock (_gate)
             {
                 urlMap.Id = _nextId++;
                 _store.Add(urlMap);
-                return urlMap;
+                return Task.FromResult(urlMap);
             }
         }
 
-        public IEnumerable<UrlMap> GetAll()
+        public Task<IEnumerable<UrlMap>> GetAllAsync()
         {
-            lock (_gate) return _store.ToList();
+            lock (_gate)
+            {
+                return Task.FromResult(_store.ToList().AsEnumerable());
+            }
         }
 
-        public bool Delete(string shortId)
+        public Task<bool> DeleteAsync(string shortId)
         {
             lock (_gate)
             {
                 var item = _store.FirstOrDefault(x => x.ShortId == shortId);
-                if (item is null) return false;
+                if (item is null) return Task.FromResult(false);
                 _store.Remove(item);
-                return true;
+                return Task.FromResult(true);
+            }
+        }
+
+        public Task<int> IncrementClicksAsync(string shortId)
+        {
+            lock (_gate)
+            {
+                var item = _store.FirstOrDefault(x => x.ShortId == shortId);
+                if (item is null) return Task.FromResult(0); // nothing updated
+                item.Clicks++;
+                return Task.FromResult(1); // one "row" affected
             }
         }
     }

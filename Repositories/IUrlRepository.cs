@@ -4,10 +4,11 @@ namespace UrlShortenerNotion.Repositories
 {
     public interface IUrlRepository
     {
-        UrlMap? GetByShortId(string shortId);
-        UrlMap Add(UrlMap urlMap);
-        IEnumerable<UrlMap> GetAll();
-        bool Delete(string shortId);
+        Task<UrlMap?> GetByShortIdAsync(string shortId);
+        Task<UrlMap> AddAsync(UrlMap urlMap);
+        Task<IEnumerable<UrlMap>> GetAllAsync();
+        Task<bool> DeleteAsync(string shortId);
+        Task<int> IncrementClicksAsync(string shortId);
 
     }
 }

@@ -5,9 +5,9 @@ namespace UrlShortenerNotion.Services
 {
     public interface IUrlService
     {
-        CreateShortUrlResponse CreateShortUrl(string originalUrl, string baseUrl);
-        UrlMap? Resolve(string shortId);
-        IEnumerable<UrlMap> List();
-        bool Delete(string shortId);
+        Task<CreateShortUrlResponse> CreateShortUrlAsync(string originalUrl, string baseUrl);
+        Task<UrlMap?> ResolveAsync(string shortId);
+        Task<IEnumerable<UrlMap>> ListAsync();
+        Task<bool> DeleteAsync(string shortId);
     }
 }
